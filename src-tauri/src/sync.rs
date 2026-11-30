@@ -166,14 +166,23 @@ async fn send(app: &crate::App) -> Option<Last> {
                 continue;
             }
             any = true;
+            let done = |app: &crate::App| {
+                let mut st = app.settings.lock().unwrap();
+                st.sent.push(f);
+                let extra = st.sent.len().saturating_sub(REMEMBER);
+                st.sent.drain(..extra);
+                let _ = store::save(&app.dir, &st);
+            };
             match peon::update(&key, &code).await {
                 Ok(s) => {
                     lines.push(describe(&s));
-                    let mut st = app.settings.lock().unwrap();
-                    st.sent.push(f);
-                    let extra = st.sent.len().saturating_sub(REMEMBER);
-                    st.sent.drain(..extra);
-                    let _ = store::save(&app.dir, &st);
+                    done(app);
+                }
+                // an alt's guild without NGM Peon (or not linked there):
+                // said once, not a failure, and not sent again
+                Err(peon::Error::NotHere(m)) => {
+                    lines.push(format!("{m} Skipped."));
+                    done(app);
                 }
                 Err(e) => {
                     ok = false;
