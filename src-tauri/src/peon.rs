@@ -28,6 +28,10 @@ pub struct Guild {
 pub enum Error {
     /// The key isn't (or is no longer) valid: connect again.
     NotConnected(String),
+    /// An update for a guild this account can't send to: the guild doesn't
+    /// use NGM Peon, or none of the account's linked characters are in it
+    /// (an alt's guild). Not a failure: shown, and not sent again.
+    NotHere(String),
     /// Something NGM Peon said, or the network: show it.
     Other(String),
 }
@@ -35,7 +39,7 @@ pub enum Error {
 impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Error::NotConnected(m) | Error::Other(m) => f.write_str(m),
+            Error::NotConnected(m) | Error::NotHere(m) | Error::Other(m) => f.write_str(m),
         }
     }
 }
@@ -149,11 +153,21 @@ pub async fn update(key: &str, code: &str) -> Result<Sent, Error> {
         .await
         .map_err(offline)?;
     if !r.status().is_success() {
-        return Err(fail(r).await);
+        let status = r.status();
+        return Err(match fail(r).await {
+            // 404: the guild isn't linked to NGM Peon; 403: none of this
+            // account's linked characters are in it
+            Error::Other(m) if not_here(status) => Error::NotHere(m),
+            e => e,
+        });
     }
     r.json()
         .await
         .map_err(|_| Error::Other("NGM Peon's answer didn't make sense.".into()))
+}
+
+fn not_here(status: reqwest::StatusCode) -> bool {
+    status == reqwest::StatusCode::NOT_FOUND || status == reqwest::StatusCode::FORBIDDEN
 }
 
 /// Step 3: NGM Peon's code for the addon, for one guild. None when it hasn't
@@ -188,4 +202,17 @@ pub async fn data(key: &str, region: &str, guild: &str, etag: Option<&str>) -> R
         .await
         .map_err(|_| Error::Other("NGM Peon's answer didn't make sense.".into()))?;
     Ok(Some((d.code, etag)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_guild_it_cant_send_to_is_skipped_not_failed() {
+        assert!(not_here(reqwest::StatusCode::NOT_FOUND)); // not linked to NGM Peon
+        assert!(not_here(reqwest::StatusCode::FORBIDDEN)); // not linked there
+        assert!(!not_here(reqwest::StatusCode::TOO_MANY_REQUESTS));
+        assert!(!not_here(reqwest::StatusCode::BAD_REQUEST));
+    }
 }
