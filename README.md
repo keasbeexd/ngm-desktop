@@ -6,7 +6,8 @@ The desktop app for [NGM Peon](https://ngmpeon.app) and the NGM Addon
 (Nootropic Guild Manager) for WoW: Forever. It does the dashboard's Sync steps by
 itself: when WoW saves the NGM Addon's data (logout or `/reload`), it sends NGM Peon
 what changed in game (with NGM Addon 3.1, events made in game and sign-ups
-too), and it keeps NGM Peon's news (events, sign-ups, Hall of Fame, mains and
+too; from the Guild Master's and officers' games also the resets, holidays, the
+message of the day and who has the NGM Addon), and it keeps NGM Peon's news (events, sign-ups, Hall of Fame, mains and
 roles) ready for the NGM Addon to load at your next login or `/reload`. A
 small desktop notice says when a new event is posted on Discord.
 
@@ -28,19 +29,19 @@ npm run build    # installers for this system
 
 `src-tauri/` is the app (Rust): `wow.rs` finds the game, `peon.rs` talks to
 NGM Peon, `store.rs` keeps the settings and this computer's key, `saved.rs`
-reads NGM Addon's update codes, `sync.rs` sends them, `news.rs` brings NGM Peon's
+reads the NGM Addon's update codes, `sync.rs` sends them, `news.rs` brings NGM Peon's
 news back, `companion.rs` writes the app's small addon, `addon.rs` updates
-NGM Addon. `src/` is its window (plain HTML, CSS and JavaScript).
+the NGM Addon. `src/` is its window (plain HTML, CSS and JavaScript).
 
 ## What it touches
 
-- **Reads** one file: NGM Addon's saved data,
+- **Reads** one file: the NGM Addon's saved data,
   `World of Warcraft/_forever_/WTF/Account/<account>/SavedVariables/NootropicGuildManager.lua`.
   It's read as data, never run.
 - **Writes** one folder: its own data addon,
   `World of Warcraft/_forever_/Interface/AddOns/NootropicGuildManager_Peon/`.
-  If you tick **Keep NGM Addon up to date**, it also replaces NGM Addon's own folder with
-  new releases: only from GitHub's release page for NGM Addon, only after checking
+  If you tick **Keep NGM Addon up to date**, it also replaces the NGM Addon's own folder with
+  new releases: only from GitHub's release page for the NGM Addon, only after checking
   GitHub's SHA-256 for the file; with WoW open, a `/reload` loads it.
 - **Talks** to `ngmpeon.app` over HTTPS, and to GitHub (api.github.com and
   its downloads) only to check for and fetch NGM Addon releases.
