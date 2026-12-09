@@ -35,18 +35,10 @@ the NGM Addon. `src/` is its window (plain HTML, CSS and JavaScript).
 
 ## What it touches
 
-- **Reads** one file: the NGM Addon's saved data,
-  `World of Warcraft/_forever_/WTF/Account/<account>/SavedVariables/NootropicGuildManager.lua`.
-  It's read as data, never run.
-- **Writes** one folder: its own data addon,
-  `World of Warcraft/_forever_/Interface/AddOns/NootropicGuildManager_Peon/`.
-  If you tick **Keep NGM Addon up to date**, it also replaces the NGM Addon's own folder with
-  new releases: only from GitHub's release page for the NGM Addon, only after checking
-  GitHub's SHA-256 for the file; with WoW open, a `/reload` loads it.
-- **Talks** to `ngmpeon.app` over HTTPS, and to GitHub (api.github.com and
-  its downloads) only to check for and fetch NGM Addon releases.
-- Never reads game memory, never sends input to the game, never touches
-  other addons or WoW's settings.
+- **Reads** one file: the NGM Addon's saved data, `World of Warcraft/_forever_/WTF/Account/<account>/SavedVariables/NootropicGuildManager.lua`. It's read as data, never run.
+- **Writes** one folder: its own data addon, `World of Warcraft/_forever_/Interface/AddOns/NootropicGuildManager_Peon/`. If you tick **Keep NGM Addon up to date**, it also replaces the NGM Addon's own folder with new releases: only from GitHub's release page for the NGM Addon, only after checking GitHub's SHA-256 for the file; with WoW open, a `/reload` loads it.
+- **Talks** to `ngmpeon.app` over HTTPS, and to GitHub (api.github.com and its downloads) only to check for and fetch NGM Addon releases.
+- Never reads game memory, never sends input to the game, never touches other addons or WoW's settings.
 
 The code is public so you can check all of that yourself, and releases are
 built from it in GitHub Actions with build attestations. To check a
