@@ -1,0 +1,66 @@
+name: Bug report
+description: NGM Desktop isn't working.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. A few quick questions help find it fast.
+  - type: input
+    id: version
+    attributes:
+      label: NGM Desktop version
+      description: Shown in the app's window and on the release you installed.
+      placeholder: "0.2.9"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux (AppImage)
+        - Linux (.deb)
+        - Linux (other)
+    validations:
+      required: true
+  - type: input
+    id: addon
+    attributes:
+      label: NGM Addon version
+      description: In the bottom corner of the NGM window in game. It needs 3.0.8 or newer.
+      placeholder: "3.6.13"
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it go wrong?
+      options:
+        - Finding my WoW folder
+        - Connecting to NGM Peon
+        - Sending changes to NGM Peon
+        - Bringing NGM Peon's news into the game
+        - Updating the NGM Addon
+        - The tray icon or notices
+        - Installing or updating the app
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+      description: The steps, if you know them.
+  - type: textarea
+    id: shots
+    attributes:
+      label: Screenshots
+      description: Drag images here if they help. Please leave out your NGM Peon codes and anything else private.

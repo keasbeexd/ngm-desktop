@@ -8,6 +8,8 @@ The desktop app for NGM Peon and the NGM Addon, for **World of Warcraft: Forever
 
 [![Download for Windows, macOS and Linux](https://img.shields.io/github/v/release/keasbeexd/ngm-desktop?label=Download&color=2ea44f&logo=github)](https://github.com/keasbeexd/ngm-desktop/releases/latest)
 
+<img src="docs/screenshot.png" width="520" alt="NGM Desktop: your WoW: Forever folder, the connected NGM Peon guilds, and syncing when you log out or reload">
+
 [NGM Peon](https://ngmpeon.app) · [NGM Addon](https://github.com/keasbeexd/nootropic-guild-manager) · [Changelog](CHANGELOG.md)
 
 [![Support on Ko-fi](https://img.shields.io/badge/Support_on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/keasbeexd) [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor_on-GitHub-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/keasbeexd)

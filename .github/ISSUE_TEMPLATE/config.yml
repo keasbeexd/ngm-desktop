@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and help
+    url: https://discord.gg/BCnPbyBSyb
+    about: "Ask on our Discord: setting up, connecting to NGM Peon, or just to say hi."
+  - name: Security problem
+    url: https://github.com/keasbeexd/ngm-desktop/security/advisories/new
+    about: "Please don't post security problems publicly. Report them privately here."
