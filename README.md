@@ -1,6 +1,18 @@
+<div align="center">
+
 # NGM Desktop
 
+<img src="src-tauri/icons/icon.png" width="96" alt="The NGM Desktop app icon">
+
+The desktop app for NGM Peon and the NGM Addon, for **World of Warcraft: Forever**. It carries NGM Peon's codes for you whenever WoW saves, so nobody copies and pastes.
+
+[![Download for Windows, macOS and Linux](https://img.shields.io/github/v/release/keasbeexd/ngm-desktop?label=Download&color=2ea44f&logo=github)](https://github.com/keasbeexd/ngm-desktop/releases/latest)
+
+[NGM Peon](https://ngmpeon.app) · [NGM Addon](https://github.com/keasbeexd/nootropic-guild-manager) · [Changelog](CHANGELOG.md)
+
 [![Support on Ko-fi](https://img.shields.io/badge/Support_on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/keasbeexd) [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor_on-GitHub-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/keasbeexd)
+
+</div>
 
 The desktop app for [NGM Peon](https://ngmpeon.app) and the NGM Addon
 (Nootropic Guild Manager) for WoW: Forever. It does the dashboard's Sync steps by
