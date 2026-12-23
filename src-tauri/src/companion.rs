@@ -40,11 +40,14 @@ fn toc(forever: &Path) -> String {
     )
 }
 
+/// Only against a broken answer: a full guild's code is far smaller.
+const MAX_CODE: usize = 4_000_000;
+
 /// NGM Peon's codes for the addon: `NGMP1.<base64url>.<8 hex digits>`,
 /// nothing else (they go into a Lua file, so only these characters).
 pub fn valid_code(code: &str) -> bool {
     let parts: Vec<&str> = code.split('.').collect();
-    code.len() <= 200_000
+    code.len() <= MAX_CODE
         && parts.len() == 3
         && parts[0] == "NGMP1"
         && !parts[1].is_empty()

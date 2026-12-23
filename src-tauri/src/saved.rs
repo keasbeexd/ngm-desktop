@@ -11,7 +11,9 @@ use std::path::{Path, PathBuf};
 
 const MARK: &str = "[\"desktopCode\"] = \"";
 const MAX_FILE: u64 = 64 * 1024 * 1024;
-const MAX_CODE: usize = 600_000; // NGM Peon takes up to 400,000
+/// As much as NGM Peon takes. A longer code (an NGM Addon from before it sent
+/// big updates in parts) isn't sent, and the window says why.
+pub const MAX_CODE: usize = 900_000;
 
 /// Every account's saved-data file in this `_forever_` folder.
 pub fn files(forever: &Path) -> Vec<PathBuf> {
@@ -28,8 +30,9 @@ pub fn files(forever: &Path) -> Vec<PathBuf> {
         .collect()
 }
 
-/// The update codes in one saved-data file (one per guild the account's
-/// characters are in, at most).
+/// The update codes in one saved-data file, in the order to send them: one
+/// per guild the account's characters are in, or several (a big guild's, in
+/// parts).
 pub fn codes(file: &Path) -> Vec<String> {
     match fs::metadata(file) {
         Ok(m) if m.len() <= MAX_FILE => {}
@@ -56,10 +59,19 @@ fn codes_in(text: &str) -> Vec<String> {
     out
 }
 
+/// Which guild a code is for: its region and name (its first two lines).
+pub fn guild_of(code: &str) -> String {
+    let body = code.split('.').nth(1).unwrap_or("");
+    // the start is enough (whole groups of 4 characters)
+    let start = body.get(..body.len().min(400)).unwrap_or("");
+    let bytes = crate::news::base64url(start).unwrap_or_default();
+    let text = String::from_utf8_lossy(&bytes);
+    text.lines().take(2).collect::<Vec<_>>().join("\n")
+}
+
 fn valid(code: &str) -> bool {
     let parts: Vec<&str> = code.split('.').collect();
-    code.len() <= MAX_CODE
-        && parts.len() == 3
+    parts.len() == 3
         && parts[0] == "NGM2"
         && !parts[1].is_empty()
         && parts[1]
@@ -92,6 +104,19 @@ NootropicGuildManagerDB = {
 }
 "#;
         assert_eq!(codes_in(text), vec!["NGM2.dXMKTm9vdHJvcGlj.13f06304".to_string()]);
+        assert_eq!(guild_of("NGM2.dXMKTm9vdHJvcGlj.13f06304"), "us\nNootropic");
+        // a big update's parts, in order
+        let parts = r#"
+["desktopParts"] = {
+{
+["desktopCode"] = "NGM2.dXMKQQ.00000002",
+},
+{
+["desktopCode"] = "NGM2.dXMKQQ.00000001",
+},
+},
+"#;
+        assert_eq!(codes_in(parts), vec!["NGM2.dXMKQQ.00000002", "NGM2.dXMKQQ.00000001"]);
         assert!(codes_in("").is_empty());
         assert!(codes_in(r#"["desktopCode"] = "NGM2.unterminated"#).is_empty());
     }
