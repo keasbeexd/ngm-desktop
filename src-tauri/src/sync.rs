@@ -18,7 +18,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tauri::{AppHandle, Emitter, Manager};
 
 const QUIET: Duration = Duration::from_secs(3);
-const REMEMBER: usize = 50; // codes already sent, so a restart doesn't send them again
+const REMEMBER: usize = 500; // codes already sent, so a restart doesn't send them again
 
 /// The last send, for the window.
 #[derive(Debug, Clone, Default, Serialize)]
@@ -75,6 +75,20 @@ fn describe(s: &peon::Sent) -> String {
         line.push_str(&format!(", {} not taken", s.refused));
     }
     line
+}
+
+/// One line per guild, however many parts its update came in.
+fn add(all: &mut Vec<peon::Sent>, s: peon::Sent) {
+    match all.iter_mut().find(|x| x.guild == s.guild && x.role == s.role) {
+        Some(x) => {
+            x.stored += s.stored;
+            x.unchanged += s.unchanged;
+            x.refused += s.refused;
+            x.ranks |= s.ranks;
+            x.calendar |= s.calendar;
+        }
+        None => all.push(s),
+    }
 }
 
 /// Did this event write the file? Linux also reports opening and reading it,
@@ -157,12 +171,20 @@ async fn send(app: &crate::App) -> Option<Last> {
     let key = store::key()?;
     let forever: PathBuf = app.settings.lock().unwrap().wow.clone()?;
     let mut lines = Vec::new();
+    let mut taken = Vec::new();
     let mut ok = true;
     let mut any = false;
-    for file in saved::files(&forever) {
+    'files: for file in saved::files(&forever) {
+        // a guild's update may come in parts: after one that failed, the rest
+        // wait, since the last tells NGM Peon it has everything
+        let mut failed = Vec::new();
         for code in saved::codes(&file) {
             let f = fingerprint(&code);
             if app.settings.lock().unwrap().sent.contains(&f) {
+                continue;
+            }
+            let guild = saved::guild_of(&code);
+            if failed.contains(&guild) {
                 continue;
             }
             any = true;
@@ -175,13 +197,16 @@ async fn send(app: &crate::App) -> Option<Last> {
             };
             match peon::update(&key, &code).await {
                 Ok(s) => {
-                    lines.push(describe(&s));
+                    add(&mut taken, s);
                     done(app);
                 }
                 // an alt's guild without NGM Peon (or not linked there):
                 // said once, not a failure, and not sent again
                 Err(peon::Error::NotHere(m)) => {
-                    lines.push(format!("{m} Skipped."));
+                    let line = format!("{m} Skipped.");
+                    if !lines.contains(&line) {
+                        lines.push(line);
+                    }
                     done(app);
                 }
                 Err(e) => {
@@ -189,12 +214,14 @@ async fn send(app: &crate::App) -> Option<Last> {
                     lines.push(e.to_string());
                     if matches!(e, peon::Error::NotConnected(_)) {
                         store::forget_key();
-                        break;
+                        break 'files;
                     }
+                    failed.push(guild);
                 }
             }
         }
     }
+    lines.splice(0..0, taken.iter().map(describe));
     any.then(|| Last { at: now(), ok, lines })
 }
 
@@ -229,6 +256,16 @@ mod tests {
             serde_json::from_str(r#"{"guild":"G","role":"gm","stored":0,"unchanged":0,"refused":0,"ranks":false}"#)
                 .unwrap();
         assert!(!old.calendar);
+    }
+
+    #[test]
+    fn an_update_in_parts_is_one_line() {
+        let mut all = Vec::new();
+        for s in [sent(2, false), sent(0, false), sent(3, true)] {
+            add(&mut all, s);
+        }
+        assert_eq!(all.len(), 1);
+        assert_eq!(describe(&all[0]), "<Nootropic>: 5 changes taken, resets and holidays updated");
     }
 
     #[test]

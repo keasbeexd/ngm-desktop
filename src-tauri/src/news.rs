@@ -217,7 +217,7 @@ pub fn events_in(code: &str) -> Vec<(String, String, String)> {
         .collect()
 }
 
-fn base64url(s: &str) -> Option<Vec<u8>> {
+pub fn base64url(s: &str) -> Option<Vec<u8>> {
     let val = |c: u8| -> Option<u32> {
         Some(match c {
             b'A'..=b'Z' => c - b'A',
