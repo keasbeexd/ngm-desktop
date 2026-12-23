@@ -14,20 +14,20 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 
 # Exact versions, each at least two weeks old when chosen (2026-11-16).
 [build-dependencies]
-tauri-build = { version = "=2.7.4", features = [] }
+tauri-build = { version = "=2.8.0", features = [] }
 
 [dependencies]
-tauri = { version = "=2.12.5", features = ["tray-icon", "image-png"] }
+tauri = { version = "=2.13.0", features = ["tray-icon", "image-png"] }
 tauri-plugin-single-instance = "=2.5.5"
-tauri-plugin-dialog = "=2.8.4"
+tauri-plugin-dialog = "=2.9.0"
 keyring = "=4.2.0"
 # the system's own TLS and certificates (Schannel, Secure Transport, OpenSSL)
 reqwest = { version = "=0.13.5", default-features = false, features = ["default-tls", "json", "http2", "query"] }
 serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.154"
+serde_json = "=1.0.157"
 notify = "=8.2.1"
-tauri-plugin-notification = "=2.8.0"
-tauri-plugin-opener = "=2.7.2"
+tauri-plugin-notification = "=2.8.1"
+tauri-plugin-opener = "=2.7.3"
 # NGM Desktop's own updates: only files signed with our update key
 tauri-plugin-updater = "=2.14.1"
 # NGM updates: GitHub release zips, checked against their SHA-256

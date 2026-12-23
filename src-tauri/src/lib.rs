@@ -607,8 +607,7 @@ pub fn run() {
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&open, &send, &quit])?;
             TrayIconBuilder::with_id("tray")
-                .icon(tray_icon(system_theme(app.handle())))
-                .icon_as_template(true)
+                .icon_templated(tray_icon(system_theme(app.handle())))
                 .tooltip("NGM Desktop")
                 .menu(&menu)
                 .show_menu_on_left_click(false)
