@@ -20,6 +20,9 @@ use tauri::{AppHandle, Emitter, Manager};
 const QUIET: Duration = Duration::from_secs(3);
 const REMEMBER: usize = 500; // codes already sent, so a restart doesn't send them again
 
+const TOO_BIG: &str =
+    "This guild's update is too big for your NGM Addon version. Update the NGM Addon, then /reload in WoW.";
+
 /// The last send, for the window.
 #[derive(Debug, Clone, Default, Serialize)]
 pub struct Last {
@@ -188,6 +191,12 @@ async fn send(app: &crate::App) -> Option<Last> {
                 continue;
             }
             any = true;
+            if code.len() > saved::MAX_CODE {
+                ok = false;
+                lines.push(TOO_BIG.into());
+                failed.push(guild);
+                continue;
+            }
             let done = |app: &crate::App| {
                 let mut st = app.settings.lock().unwrap();
                 st.sent.push(f);

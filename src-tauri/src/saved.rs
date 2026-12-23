@@ -11,7 +11,9 @@ use std::path::{Path, PathBuf};
 
 const MARK: &str = "[\"desktopCode\"] = \"";
 const MAX_FILE: u64 = 64 * 1024 * 1024;
-const MAX_CODE: usize = 900_000; // as much as NGM Peon takes
+/// As much as NGM Peon takes. A longer code (an NGM Addon from before it sent
+/// big updates in parts) isn't sent, and the window says why.
+pub const MAX_CODE: usize = 900_000;
 
 /// Every account's saved-data file in this `_forever_` folder.
 pub fn files(forever: &Path) -> Vec<PathBuf> {
@@ -69,8 +71,7 @@ pub fn guild_of(code: &str) -> String {
 
 fn valid(code: &str) -> bool {
     let parts: Vec<&str> = code.split('.').collect();
-    code.len() <= MAX_CODE
-        && parts.len() == 3
+    parts.len() == 3
         && parts[0] == "NGM2"
         && !parts[1].is_empty()
         && parts[1]
