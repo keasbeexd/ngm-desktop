@@ -3,6 +3,10 @@
 Every release is on the [releases page](https://github.com/keasbeexd/ngm-desktop/releases), for Windows, macOS and Linux. The app updates itself (Keep NGM Desktop up to date), so there's nothing to download again.
 
 
+## 0.2.10 · 23 December 2026
+
+- **Security updates** for the libraries the app is built on: Tauri (to 2.13) and `serde_json`. Nothing changes in how the app works.
+
 ## 0.2.9 · 30 November 2026
 
 - **An alt in another guild no longer shows as a failed send.** With characters in two guilds, NGM Desktop sends each guild's changes. If one of them doesn't use NGM Peon, or you haven't linked your characters there with /ngm link, NGM Peon turns that guild's update down. NGM Desktop now says so once, as "Skipped", instead of a failed send it tried again at every logout. Your other guild's changes go through as before.
