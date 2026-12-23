@@ -265,7 +265,10 @@ mod tests {
             add(&mut all, s);
         }
         assert_eq!(all.len(), 1);
-        assert_eq!(describe(&all[0]), "<Nootropic>: 5 changes taken, resets and holidays updated");
+        assert_eq!(
+            describe(&all[0]),
+            "<Nootropic>: 5 changes taken, resets and holidays updated"
+        );
     }
 
     #[test]
