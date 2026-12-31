@@ -3,6 +3,10 @@
 Every release is on the [releases page](https://github.com/keasbeexd/ngm-desktop/releases), for Windows, macOS and Linux. The app updates itself (Keep NGM Desktop up to date), so there's nothing to download again.
 
 
+<!-- Waiting for the next release (move it into that entry):
+- **Security updates** for the libraries the Linux app uses to talk to the desktop (`zbus`).
+-->
+
 ## 0.2.11 · 23 December 2026
 
 - **Updates of any size.** A big guild's update from the game could be refused as "Too big". The NGM Addon now splits it into parts, and NGM Desktop sends them in order and shows one line per guild. Big guilds' news from NGM Peon also has more room.
